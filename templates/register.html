@@ -1,19 +1,98 @@
 {% extends "base.html" %}
 
 {% block content %}
-{%if errors%}
-{%for error in errors%}
-<div>
-    <h6>
-        {{error}}
-    </h6>
-</div>
-{% endfor %}
-{% endif %}
-<form method ="POST">
-    {% csrf_token %}
-    {{form.as_p}}
+<div class="app">
+  <header>
+    <div class="eyebrow">Get started</div>
+    <h1>Create your <em>account</em></h1>
+    <p class="sub">A few details and you're in. No spam, no fuss.</p>
+  </header>
 
-    <button type="Register">Register</button>
-</form>
+  {% if errors %}
+  <div class="form-errors">
+    {% for error in errors %}
+    <p>{{ error }}</p>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="POST" class="register-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit" class="add">Register</button>
+  </form>
+</div>
+
+<style>
+  .form-errors{
+    background:#FBEAE6;
+    border:1.5px solid #E3A697;
+    color:#8A3325;
+    border-radius:12px;
+    padding:14px 18px;
+    margin-bottom:24px;
+    font-size:14px;
+  }
+  .form-errors p{ margin:2px 0; }
+  .form-errors p:first-child{ margin-top:0; }
+  .form-errors p:last-child{ margin-bottom:0; }
+
+  .register-form p{
+    margin-bottom:16px;
+  }
+
+  .register-form label{
+    display:block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:#6B6558;
+    margin-bottom:6px;
+  }
+
+  .register-form input,
+  .register-form select,
+  .register-form textarea{
+    width:100%;
+    border:1.5px solid var(--line);
+    background:var(--card);
+    border-radius:12px;
+    padding:14px 16px;
+    font-family:'Inter', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    outline:none;
+    box-shadow:var(--shadow);
+    transition:border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .register-form input:focus,
+  .register-form select:focus,
+  .register-form textarea:focus{
+    border-color:var(--moss);
+    box-shadow:0 0 0 4px rgba(61,90,56,0.1);
+  }
+
+  .register-form .helptext{
+    display:block;
+    font-size:12px;
+    color:var(--done);
+    margin-top:4px;
+  }
+
+  .register-form ul.errorlist{
+    list-style:none;
+    color:#B0483A;
+    font-size:13px;
+    margin:6px 0 0;
+  }
+
+  .register-form button.add{
+    margin-top:8px;
+    width:100%;
+    padding:15px 0;
+  }
+</style>
 {% endblock content %}

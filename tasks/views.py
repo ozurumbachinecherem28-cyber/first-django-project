@@ -66,7 +66,7 @@ def home(request):
     else:
         msg += 'night'
         
-    greeting = f'{msg}! Stells'
+    greeting = f'{msg}! ❤️MARTINS❤️'
     tasks =Task.objects.filter(user=request.user).order_by('created_at')
     # tasks = Task.objects.all()  # Fetch all tasks from the database
     
