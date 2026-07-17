@@ -1,0 +1,12 @@
+set -0 errexit
+#install dependancies
+
+pip install -r requirment.txt
+
+#collect static files
+python manage.py collectstatic --no-input
+
+#makemigrations and migrate 
+python manage.py makemigrations
+
+python manage.py migrate
