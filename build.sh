@@ -1,7 +1,7 @@
 set -0 errexit
 #install dependancies
 
-pip install -r requirments.txt
+pip install -r requirements.txt
 
 #collect static files
 python manage.py collectstatic --no-input
